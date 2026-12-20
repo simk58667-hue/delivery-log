@@ -37,8 +37,8 @@ img{width:100%;max-height:180px;object-fit:contain;margin-top:8px;display:none;b
     <div class="col"><label>상차/출발시간</label><input type="time" id="d2" value="09:00" onchange="autoSave()"><button type="button" class="sbtn" onclick="now('d2')">현재시간</button></div>
   </div>
   <div class="row">
-    <div class="col"><label>납품수량 (1차)</label><input type="number" id="d3" placeholder="예: 100" oninput="autoSave()"></div>
-    <div class="col"><label>2차 납품수량</label><input type="number" id="d4" placeholder="예: 50" oninput="autoSave()"></div>
+    <div class="col"><label>납품수량 (1차)</label><input type="number" id="d3" placeholder="예: 140" oninput="autoSave()"></div>
+    <div class="col"><label>납품수량 (2차)</label><input type="number" id="d4" placeholder="예: 140" oninput="autoSave()"></div>
   </div>
 </div>
 
@@ -164,9 +164,9 @@ async function kakao(){
     '📅 '+$('d1').value+' (총 '+(q1+q2)+'개)',
     '🥛 1차 '+q1+'개 / 2차 '+q2+'개',
     '━━━━━━━━━━━━━━━━━━',
-    '1️⃣ 출발: '+$('d2').value,
+    '1️⃣ 출발지: '+$('d2').value,
     '⚡ 상행: '+$('d5').value.replace('휴게소','')+' ('+f($('d6').value)+')',
-    '2️⃣ 하차: '+$('d7').value+' ('+($('d8').value?'냉장 '+$('d8').value+'℃':'냉장 미입력')+')',
+    '2️⃣ 하차지: '+$('d7').value+' ('+($('d8').value?'냉장 '+$('d8').value+'℃':'냉장 미입력')+')',
     '✍️ 수령: '+(ok?'서명완료':'확인완료'),
     '⚡ 하행: '+$('d9').value.replace('휴게소','')+' ('+f($('d10').value)+')',
     '3️⃣ 복귀 예상시간: '+$('d11').value+extTxt
@@ -188,5 +188,5 @@ cv.ontouchend=cv.onmouseup=cv.onmouseleave=()=>{drw=false;};
 </body>
 </html>
 
-<button type="button" class="mbtn b2" onclick="kakao()">💬 최종담당자 카카오톡 전송</button>
-<button type="button" class="mbtn b4" onclick="rst()">🔄 일일 데이터 초기화</button>
+<button type="button" class="mbtn b2" onclick="kakao()">💬 카카오톡 전송</button>
+<button type="button" class="mbtn b4" onclick="rst()">🔄 데이터 초기화</button>
